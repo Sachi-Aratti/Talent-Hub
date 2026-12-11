@@ -1,0 +1,25 @@
+SUPPLEMENTARY grep-based scan AFTER corrections (NOT Semgrep; Semgrep could not run - no network)
+== SQL built by string concatenation ==
+none found
+== prepare() with non-literal argument ==
+none found
+== path.join with request-derived value ==
+src/app.js:138:    fs.writeFileSync(path.join(offerDir, filename), letter);
+src/app.js:154:    const filePath = path.join(offerDir, path.basename(offer.filename));
+== err.message returned to client ==
+src/app.js:182:      if (err.status && err.status < 500) return send(res, err.status, { error: err.message });
+== security headers set? ==
+src/app.js:28:      'X-Content-Type-Options': 'nosniff',
+src/app.js:29:      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+== rate limiting present? ==
+src/app.js:11:const MAX_FAILED_LOGINS = 5;
+src/app.js:64:    if (failedLogins.has(key) && failedLogins.get(key).count >= MAX_FAILED_LOGINS) {
+src/app.js:65:      return send(res, 429, { error: 'Too many failed attempts. Try again later.' });
+== body size limit present? ==
+10:const MAX_BODY_BYTES = 100 * 1024;
+42:        if (size > MAX_BODY_BYTES) { tooLarge = true; return; } // discard, keep draining
+46:        if (tooLarge) return reject(Object.assign(new Error('Payload too large'), { status: 413 }));
+== session expiry present? ==
+16:const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+23:    expiresAt: Date.now() + SESSION_TTL_MS,
+31:  if (s.expiresAt < Date.now()) { sessions.delete(token); return null; }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TalentHub</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>TalentHub</h1><div><span id="who"></span> <button id="logout" hidden>Log out</button></div></header>
+  <main>
+    <section id="loginCard" class="card">
+      <h2>Log in</h2>
+      <p class="hint">Demo accounts (password <code>Passw0rd!</code>): tpo1, rec1, stud1, stud2, stud3</p>
+      <form id="loginForm">
+        <label>Username <input id="u" value="stud1" autocomplete="username"></label>
+        <label>Password <input id="p" type="password" value="Passw0rd!" autocomplete="current-password"></label>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card"><h2>Jobs</h2><button id="loadJobs">Refresh</button>
+        <table id="jobs"><thead><tr><th>ID</th><th>Title</th><th>Company</th><th>Min CGPA</th><th>Max backlogs</th><th>Branches</th></tr></thead><tbody></tbody></table></section>
+
+      <section class="card" data-roles="tpo,recruiter"><h2>Create job</h2>
+        <form id="jobForm">
+          <label>Title <input id="jt" required></label>
+          <label>Company <input id="jc" required></label>
+          <label>Min CGPA <input id="jm" type="number" step="0.1" required></label>
+          <label>Max backlogs <input id="jb" type="number" required></label>
+          <label>Branches (comma separated) <input id="jbr" value="CSE" required></label>
+          <button type="submit">Create</button>
+        </form></section>
+
+      <section class="card" data-roles="tpo,recruiter"><h2>Search students by branch</h2>
+        <form id="searchForm"><label>Branch <input id="sb" value="CSE" required></label><button type="submit">Search</button></form></section>
+
+      <section class="card" data-roles="tpo,student"><h2>Check eligibility</h2>
+        <form id="eligForm">
+          <label>Student ID <input id="es" type="number" required></label>
+          <label>Job ID <input id="ej" type="number" value="1" required></label>
+          <button type="submit">Check</button>
+        </form></section>
+
+      <section class="card" data-roles="tpo"><h2>Issue offer letter</h2>
+        <form id="offerForm">
+          <label>Student ID <input id="os" type="number" required></label>
+          <label>Job ID <input id="oj" type="number" required></label>
+          <button type="submit">Issue offer</button>
+        </form></section>
+
+      <section class="card" data-roles="student"><h2>My offers</h2><button id="loadOffers">Refresh</button><ul id="offers"></ul></section>
+
+      <section class="card"><h2>Response</h2><pre id="out">Results appear here.</pre></section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+LICENCE REVIEW (manual - 'npx license-checker --summary' could not run: no network/registry in build environment)
+
+== package.json dependency sections ==
+dependencies: {} | devDependencies: {}
+== node_modules present? ==
+no node_modules (zero third-party packages)
+== built-in modules used ==
+require('node:assert/strict')
+require('node:crypto')
+require('node:fs')
+require('node:http')
+require('node:os')
+require('node:path')
+require('node:sqlite')
+require('node:test')
+== project licence ==
+MIT License
+Node.js runtime: v22.23.5 (Node.js is MIT-licensed; node:sqlite wraps SQLite, which is public domain)
+Reused code: none copied from third parties. Lab-sheet snippets (IDOR / SQLi examples) were used only as concept references.

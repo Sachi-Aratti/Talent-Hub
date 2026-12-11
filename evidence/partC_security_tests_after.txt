@@ -1,0 +1,16 @@
+✔ V1a Student must NOT be able to create a job listing (RBAC) (178.737477ms)
+✔ V1b Student 2 must NOT read student 1's eligibility by changing the URL id (IDOR) (5.957951ms)
+✔ V3a Eligibility response must not expose personal data (email/phone/dob/address) (3.094971ms)
+✔ V3b Student search results must not expose phone/dob/address/email (3.076044ms)
+✔ V4a Offer filename must be unpredictable and another student must not download it (3.935223ms)
+✔ V4b Offer download must not allow path traversal outside the offers directory (3.001451ms)
+✔ V5a SQL injection: tautology must not return other branches' students (5.226857ms)
+✔ V5b SQL injection: UNION must not dump credential hashes from users table (5.804623ms)
+✔ O1 Malformed input must not leak internal SQL error details (3.059836ms)
+✔ O2 Responses must carry basic security headers (2.815294ms)
+✔ O3 Oversized request bodies must be rejected (413) (7.099953ms)
+✔ O5 Expired sessions must be rejected (session lifetime) (39.469491ms)
+✔ O4 Repeated failed logins must be throttled (429) (190.678756ms)
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0

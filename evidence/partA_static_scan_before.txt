@@ -1,0 +1,28 @@
+SUPPLEMENTARY grep-based scan (NOT Semgrep; Semgrep could not run - no network in build environment)
+== SQL built by string concatenation ==
+src/repositories/student.repository.js:4:  const query = "SELECT * FROM students WHERE branch = '" + branch + "'";
+== SQL/prepare with non-literal argument ==
+src/repositories/student.repository.js:5:  return db.prepare(query).all();
+== path.join with request-derived value ==
+src/app.js:97:    fs.writeFileSync(path.join(offerDir, filename), letter);
+src/app.js:108:    const filePath = path.join(offerDir, params.filename);
+== err.message returned to client ==
+src/app.js:135:      send(res, err.status || 500, { error: err.message });
+== routes without role check on state-changing/sensitive endpoints (manual list) ==
+39:  add('POST', '/api/auth/login', ({ res, body }) => {
+50:  add('GET', '/api/me', ({ res, user }) => send(res, 200, user));
+53:  add('GET', '/api/jobs', ({ res }) => {
+57:  add('POST', '/api/jobs', ({ res, body, user }) => {
+69:  add('GET', '/api/students/search', ({ res, query }) => {
+75:  add('GET', '/api/students/:studentId/jobs/:jobId/eligibility', ({ res, params }) => {
+82:  add('POST', '/api/offers', ({ res, body, user }) => {
+102:  add('GET', '/api/offers/mine', ({ res, user }) => {
+107:  add('GET', '/api/offers/files/:filename', ({ res, params }) => {
+== security headers set? ==
+none found
+== rate limiting present? ==
+none found
+== body size limit present? ==
+none found
+== session expiry present? ==
+none found (earlier grep matched 'exp' inside 'module.exports' - false hit, corrected)

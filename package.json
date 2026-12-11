@@ -1,0 +1,14 @@
+{
+  "name": "talenthub",
+  "version": "1.0.0",
+  "description": "TalentHub - campus placement portal (KLE Tech AI-Assisted Software Development, Lab 7)",
+  "main": "src/server.js",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/functional.test.js",
+    "test:security": "node --disable-warning=ExperimentalWarning --test tests/security.test.js"
+  }
+}

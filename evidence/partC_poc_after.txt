@@ -1,0 +1,48 @@
+
+### V1a student creates job
+> POST /api/jobs (as stud1)
+< HTTP 403  {"error":"Forbidden"}
+
+### V1b IDOR: stud2 reads stud1 eligibility
+> GET /api/students/1/jobs/1/eligibility (as stud2)
+< HTTP 403  {"error":"Forbidden"}
+
+### V3a own eligibility response
+> GET /api/students/1/jobs/1/eligibility (as stud1)
+< HTTP 200  {"studentId":1,"jobId":1,"jobTitle":"Backend Engineer","eligible":true,"reasons":[]}
+
+### V3b search response
+> GET /api/students/search?branch=ECE (as tpo1)
+< HTTP 200  [{"id":2,"roll_no":"01FE22BEC002","name":"Diya Patil","branch":"ECE","cgpa":7.1,"backlogs":1}]
+
+(offer issued to student 1 -> filename returned: offer_1b8106ae-7b8d-4494-a1ae-086447f7b8ed.txt)
+
+### V4a stud2 downloads stud1 offer by guessing name
+> GET /api/offers/files/offer_1_1.txt (as stud2)
+< HTTP 404  {"error":"Not found"}
+
+### V4b path traversal
+> GET /api/offers/files/..%2Fsecret.txt (as stud1)
+< HTTP 404  {"error":"Not found"}
+
+### V5a SQLi tautology
+> GET /api/students/search?branch=' OR '1'='1 (as tpo1)
+< HTTP 200  []
+
+### V5b SQLi UNION (users table)
+> GET /api/students/search?branch=x' UNION SELECT ... FROM users-- (as tpo1)
+< HTTP 200  []
+
+### O1 malformed input
+> GET /api/students/search?branch=' (as tpo1)
+< HTTP 200  []
+
+### O2 response headers on GET /api/jobs
+< cache-control: no-store | connection: keep-alive | content-security-policy: default-src 'none'; frame-ancestors 'none' | content-type: application/json | date: Fri, 11 Dec 2026 08:24:41 GMT | keep-alive: timeout=5 | transfer-encoding: chunked | x-content-type-options: nosniff
+
+### O3 oversized body (300 KB)
+> POST /api/jobs raw 300KB (as tpo1)
+< HTTP 413  {"error":"Payload too large"}
+
+### O4 10 consecutive wrong passwords for stud3
+< statuses: 401,401,401,401,401,429,429,429,429,429
